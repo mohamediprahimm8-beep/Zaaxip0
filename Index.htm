@@ -1,1 +1,98 @@
 
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Gift</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      text-align: center;
+      background: radial-gradient(circle at top, #283557, #0e1320);
+    }
+    .card {
+      width: min(100%, 460px);
+      padding: 30px 24px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    h1 { font-size: 28px; margin: 10px 0 16px; }
+    .gift {
+      font-size: 76px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      margin: 8px 0 16px;
+    }
+    button.open {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 16px;
+      font-weight: 700;
+      background: #ffd166;
+      color: #28213b;
+      cursor: pointer;
+    }
+    #message { display: none; margin-top: 22px; line-height: 1.65; }
+    .name { font-weight: 700; color: #ffe08a; font-size: 18px; margin-bottom: 8px; }
+    .small { opacity: 0.85; font-size: 13px; margin-top: 16px; }
+    .whatsapp-btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: #25D366;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div style="font-size:13px;letter-spacing:2px;">A SPECIAL SURPRISE</div>
+    <h1>You have a gift! 🎁</h1>
+    <button class="gift" id="gift" aria-label="Open gift">🎁</button>
+    <div><button class="open" id="open">Open your gift</button></div>
+
+    <section id="message" aria-live="polite">
+      <h2>🎉 SURPRISE!</h2>
+      <div class="name">ZXPKY... Mohamoud mohamed esmail.</div>
+      <p>waxaan la wareegay gmailkagi zxp sorry🫣.</p>
+      <h2>WAA LAGUGU PRANK-GAREEYAY! 😂</h2>
+      <p class="small">Made as a friendly prank ❤️</p>
+    </section>
+
+    <a class="whatsapp-btn" href="https://wa.me/252637101479?text=Salaan%2C%20waan%20arkay%20boggaaga!" target="_blank" rel="noopener noreferrer">
+      La xiriir WhatsApp
+    </a>
+  </main>
+
+  <script>
+    const btn = document.getElementById('open');
+    const gift = document.getElementById('gift');
+    const message = document.getElementById('message');
+
+    function reveal() {
+      message.style.display = 'block';
+      gift.textContent = '🎉';
+      btn.textContent = 'Gift opened!';
+      btn.disabled = true;
+    }
+
+    btn.addEventListener('click', reveal);
+    gift.addEventListener('click', reveal);
+  </script>
+</body>
+</html>
